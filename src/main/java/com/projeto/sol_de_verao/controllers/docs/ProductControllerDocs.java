@@ -4,11 +4,14 @@ import com.projeto.sol_de_verao.dto.CustomerDTO;
 import com.projeto.sol_de_verao.dto.EmployeeDTO;
 import com.projeto.sol_de_verao.dto.ProductDTO;
 import com.projeto.sol_de_verao.dto.createDTO.ProductCreateDTO;
+import com.projeto.sol_de_verao.file.MediaTypes;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.core.io.Resource;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.PagedModel;
 import org.springframework.http.MediaType;
@@ -39,11 +42,18 @@ public interface ProductControllerDocs {
             @ApiResponse(description = "Success", responseCode = "204")})
     ResponseEntity<?> delete(@PathVariable Long id);
 
-    @Operation(summary = "Updating Product", description = "Updating Product", tags = {"Product"}, responses = {
+    @Operation(summary = "Update Product", description = "Update Product", tags = {"Product"}, responses = {
             @ApiResponse(description = "Success", responseCode = "200", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = ProductDTO.class))))})
     ResponseEntity<ProductDTO> update(@PathVariable Long id, @RequestBody ProductCreateDTO productCreateDTO);
 
-    @Operation(summary = "Disabling Product", description = "Disabling Product", tags = {"Product"}, responses = {
+    @Operation(summary = "Disable Product", description = "Disable Product", tags = {"Product"}, responses = {
             @ApiResponse(description = "Success", responseCode = "200", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = ProductDTO.class))))})
     ResponseEntity<ProductDTO> disable(@PathVariable Long id);
+
+    @Operation(summary = "Export Products", description = "Export Products", tags = {"Product"}, responses = {
+            @ApiResponse(description = "Success", responseCode = "200", content = @Content(mediaType = MediaTypes.APPLICATION_XLSX_VALUE))})
+    ResponseEntity<Resource> exporter(@RequestParam(value = "page", defaultValue = "0") Integer page,
+                                             @RequestParam(value = "size", defaultValue = "12") Integer size,
+                                             @RequestParam(value = "direction", defaultValue = "asc") String direction,
+                                             HttpServletRequest request);
 }
