@@ -6,12 +6,18 @@ import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
+import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+@Component
 public class XlsxExporter implements ProductExporter {
+
+    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
     @Override
     public Resource exportProduct(List<ProductDTO> products) throws IOException {
@@ -19,7 +25,7 @@ public class XlsxExporter implements ProductExporter {
             Sheet sheet = workbook.createSheet("Products");
 
             Row headerRow = sheet.createRow(0);
-            String[] header = {"ID","Name","Category","Unit Price","Quantity","Inventory","Enabled"};
+            String[] header = {"ID","Name","Category","Unit Price","Quantity","Inventory","Enabled","Creation Date"};
             for (int i = 0; i < header.length; i++) {
                 Cell cell = headerRow.createCell(i);
                 cell.setCellValue(header[i]);
@@ -32,10 +38,11 @@ public class XlsxExporter implements ProductExporter {
                 row.createCell(0).setCellValue(product.getId());
                 row.createCell(1).setCellValue(product.getName());
                 row.createCell(2).setCellValue(product.getCategory().getDescription());
-                row.createCell(3).setCellValue((RichTextString) product.getUnitPrice());
+                row.createCell(3).setCellValue(product.getUnitPrice().doubleValue());
                 row.createCell(4).setCellValue(product.getQuantity());
                 row.createCell(5).setCellValue(product.getInventory().getDescription());
                 row.createCell(6).setCellValue(product.getEnabled() != null && product.getEnabled() == true ? "Yes" : "No");
+                row.createCell(7).setCellValue(sdf.format(product.getCreationDate()));
             }
 
             for (int i = 0; i < header.length; i++) {
