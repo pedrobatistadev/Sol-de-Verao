@@ -8,6 +8,8 @@ import com.projeto.sol_de_verao.dto.ProductDTO;
 import com.projeto.sol_de_verao.dto.createDTO.InventoryCreateDTO;
 import com.projeto.sol_de_verao.dto.createDTO.ProductCreateDTO;
 import com.projeto.sol_de_verao.exception.DatabaseIntegrationException;
+import com.projeto.sol_de_verao.file.exporter.contract.ProductExporter;
+import com.projeto.sol_de_verao.file.exporter.factory.FileExporterFactory;
 import com.projeto.sol_de_verao.mapper.ObjectMapper;
 import com.projeto.sol_de_verao.model.*;
 import com.projeto.sol_de_verao.model.enums.Actions;
@@ -21,6 +23,7 @@ import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,6 +35,7 @@ import org.springframework.stereotype.Service;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 import java.util.Date;
 import java.util.List;
 
@@ -56,12 +60,15 @@ public class ProductService {
     private ProductLogRepository repositoryLog;
 
     @Autowired
+    private FileExporterFactory exporter;
+
+    @Autowired
     public PagedResourcesAssembler assembler;
 
 
     public ProductDTO create(ProductCreateDTO productCreateDTO) {
 
-        logger.warn("Creating Product !");
+        logger.warn("Creating Product!");
 
         Category category = repositoryCategory.findByName(productCreateDTO.getCategory()).orElseThrow(() -> new EntityNotFoundException("Category Not Found"));
         Inventory inventory = repositoryInventory.findByName(productCreateDTO.getInventory()).orElseThrow(() -> new EntityNotFoundException("Inventory Not Found"));
@@ -86,7 +93,7 @@ public class ProductService {
 
     public ProductDTO update(Long id, ProductCreateDTO productCreateDTO) {
 
-        logger.warn("Updating Product !");
+        logger.warn("Updating Product!");
 
         Product product = repository.findById(id).orElseThrow(() -> new EntityNotFoundException("ID field not found"));
 
@@ -133,10 +140,24 @@ public class ProductService {
         return result;
     }
 
+    public Resource exportFile(Pageable page, String acceptHeader) {
+        logger.warn("Exporting Products!");
+
+        var products = repository.findAll(page);
+        var productsDTO = products.map((prod) -> ObjectMapper.parseObject(prod, ProductDTO.class)).getContent();
+
+        try {
+            ProductExporter exporter = this.exporter.getExporter(acceptHeader);
+            return exporter.exportProduct(productsDTO);
+        } catch (Exception e) {
+            throw new RuntimeException("Error during file export!", e);
+        }
+    }
+
     @Transactional
     public ProductDTO disable(Long id) {
 
-        logger.warn("Disabling Product !");
+        logger.warn("Disabling Product!");
 
         repository.findById(id).orElseThrow(() -> new EntityNotFoundException("ID field not found"));
 
@@ -155,7 +176,7 @@ public class ProductService {
 
     public ProductDTO findById(Long id) {
 
-        logger.warn("Finding Product !");
+        logger.warn("Finding Product!");
 
         var result = ObjectMapper.parseObject(repository.findById(id).orElseThrow(() -> new EntityNotFoundException("ID field not found")), ProductDTO.class);
 
@@ -166,7 +187,7 @@ public class ProductService {
 
     public PagedModel<EntityModel<ProductDTO>> findAll(Pageable pageable) {
 
-        logger.warn("Finding All Products");
+        logger.warn("Finding All Products!");
 
         Page<Product> products = repository.findAll(pageable);
 
@@ -181,7 +202,7 @@ public class ProductService {
 
     public void delete(Long id) {
 
-        logger.warn("Deleting Product");
+        logger.warn("Deleting Product!");
 
         Product product = repository.findById(id).orElseThrow(() -> new EntityNotFoundException("ID field not found"));
 
