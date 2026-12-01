@@ -8,8 +8,11 @@ import com.projeto.sol_de_verao.dto.ProductDTO;
 import com.projeto.sol_de_verao.dto.createDTO.InventoryCreateDTO;
 import com.projeto.sol_de_verao.dto.createDTO.ProductCreateDTO;
 import com.projeto.sol_de_verao.exception.DatabaseIntegrationException;
+import com.projeto.sol_de_verao.exception.FileStorageException;
 import com.projeto.sol_de_verao.file.exporter.contract.ProductExporter;
 import com.projeto.sol_de_verao.file.exporter.factory.FileExporterFactory;
+import com.projeto.sol_de_verao.file.importer.contract.ProductImporter;
+import com.projeto.sol_de_verao.file.importer.factory.FileImporterFactory;
 import com.projeto.sol_de_verao.mapper.ObjectMapper;
 import com.projeto.sol_de_verao.model.*;
 import com.projeto.sol_de_verao.model.enums.Actions;
@@ -20,6 +23,7 @@ import com.projeto.sol_de_verao.repository.ProductRepository;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import org.apache.coyote.BadRequestException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,12 +36,15 @@ import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
@@ -61,6 +68,9 @@ public class ProductService {
 
     @Autowired
     private FileExporterFactory exporter;
+
+    @Autowired
+    private FileImporterFactory importer;
 
     @Autowired
     public PagedResourcesAssembler assembler;
@@ -151,6 +161,28 @@ public class ProductService {
             return exporter.exportProduct(productsDTO);
         } catch (Exception e) {
             throw new RuntimeException("Error during file export!", e);
+        }
+    }
+
+    public List<ProductDTO> massCreation(MultipartFile file) throws IOException {
+        logger.warn("Importing Products from file!");
+
+        if(file.isEmpty()) throw new BadRequestException("Please set a valid File!");
+
+        try(InputStream inputStream = file.getInputStream()) {
+             String filename = Optional.ofNullable(file.getOriginalFilename()).orElseThrow(() -> new BadRequestException("File name cannot be null"));
+             ProductImporter importer = this.importer.getImporter(filename);
+
+             List<Product> entities = importer.importFile(inputStream).stream()
+                     .map((prod) -> repository.save(ObjectMapper.parseObject(prod, Product.class))).toList();
+
+             return entities.stream().map((prod) -> {
+                 ProductDTO dto = ObjectMapper.parseObject(prod, ProductDTO.class);
+                 Hateoas(dto);
+                 return dto;
+             }).toList();
+        } catch(Exception e) {
+            throw new FileStorageException("Error processing the file!");
         }
     }
 

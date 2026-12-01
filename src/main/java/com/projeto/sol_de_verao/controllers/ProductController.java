@@ -25,8 +25,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.print.attribute.standard.Media;
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -54,6 +56,11 @@ public class ProductController implements ProductControllerDocs {
             produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
     public ResponseEntity<ProductDTO> update(@PathVariable Long id, @Valid @RequestBody ProductCreateDTO productCreateDTO) {
         return ResponseEntity.status(HttpStatus.OK).body(service.update(id, productCreateDTO));
+    }
+
+    @PostMapping(value = "/massCreation", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+    public List<ProductDTO> massCreation(@RequestParam("file") MultipartFile file) throws IOException {
+        return service.massCreation(file);
     }
 
     @GetMapping(value = "/exportPage", produces = MediaTypes.APPLICATION_XLSX_VALUE)
