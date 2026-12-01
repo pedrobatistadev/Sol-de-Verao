@@ -1,9 +1,6 @@
 package com.projeto.sol_de_verao.exception.handler;
 
-import com.projeto.sol_de_verao.exception.CreditNotAvailableException;
-import com.projeto.sol_de_verao.exception.DatabaseIntegrationException;
-import com.projeto.sol_de_verao.exception.ExceptionResponse;
-import com.projeto.sol_de_verao.exception.InvalidPaymentMethodException;
+import com.projeto.sol_de_verao.exception.*;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,6 +42,14 @@ public class CustomResponseHandler {
         ExceptionResponse response = new ExceptionResponse(ex.getMessage(),request.getDescription(false), data);
 
         return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+    }
+
+    @ExceptionHandler(FileStorageException.class)
+    public final ResponseEntity<ExceptionResponse> handleFileStorageExceptions(Exception ex, WebRequest request) {
+        String data = sdf.format(new Date());
+        ExceptionResponse response = new ExceptionResponse(data, ex.getMessage(), request.getDescription(false));
+
+        return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @ExceptionHandler(InvalidPaymentMethodException.class)

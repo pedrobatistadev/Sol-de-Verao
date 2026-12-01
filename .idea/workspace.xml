@@ -5,11 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="33763e01-8677-4bfb-af1a-65af34c967ef" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/contract/ProductImporter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/factory/FileImporterFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/impl/XlsxImporter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/exception/FileStorageException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/controllers/ProductController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/controllers/ProductController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/exception/handler/CustomResponseHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/exception/handler/CustomResponseHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/exporter/impl/XlsxExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/exporter/impl/XlsxExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/impl/XlsxImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/impl/XlsxImporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/services/ProductService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/services/ProductService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.135429188991181E-222" />
-      <entry key="MS500" value="5.290530311253103E-45" />
-      <entry key="S2" value="9.769129963918552E-12" />
-      <entry key="S5" value="5.463932731212997E-5" />
-      <entry key="S10" value="0.010334287386653094" />
-      <entry key="S30" value="0.3912290000592946" />
-      <entry key="S60" value="1.159399034393062" />
-      <entry key="M2" value="2.527490130682752" />
-      <entry key="M5" value="6.570385234762435" />
-      <entry key="M10" value="12.642751592572123" />
-      <entry key="M15" value="18.71630310825868" />
-      <entry key="M30" value="40.865142132147476" />
-      <entry key="H1" value="108.40697003593021" />
-      <entry key="H2" value="304.8643633426639" />
-      <entry key="H4" value="655.292332245213" />
-      <entry key="D1" value="1922.3123724148682" />
-      <entry key="W1" value="3803.11167879001" />
+      <entry key="MS100" value="5.60315938539886E-36" />
+      <entry key="MS500" value="1.5488921192737426E-7" />
+      <entry key="S2" value="0.03695206141560575" />
+      <entry key="S5" value="0.623181562582774" />
+      <entry key="S10" value="2.177027715113841" />
+      <entry key="S30" value="6.660540565943847" />
+      <entry key="S60" value="9.790544288915495" />
+      <entry key="M2" value="13.180979077212177" />
+      <entry key="M5" value="20.710639851060094" />
+      <entry key="M10" value="30.853552145213598" />
+      <entry key="M15" value="38.21631010306872" />
+      <entry key="M30" value="54.35238542353403" />
+      <entry key="H1" value="94.71238890610759" />
+      <entry key="H2" value="238.44274682644462" />
+      <entry key="H4" value="562.435867370772" />
+      <entry key="D1" value="1909.8099501826946" />
+      <entry key="W1" value="3857.2842416813623" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000054296645" />
-      <entry key="S5" value="1.0004985179163566" />
-      <entry key="S10" value="1.0243994213614411" />
-      <entry key="S30" value="1.4575258735715686" />
-      <entry key="S60" value="2.252065586293952" />
-      <entry key="M2" value="4.136377020105888" />
-      <entry key="M5" value="9.577194863683037" />
-      <entry key="M10" value="15.34128946570067" />
-      <entry key="M15" value="19.569871266296932" />
-      <entry key="M30" value="31.57673547769404" />
-      <entry key="H1" value="59.3094996431184" />
-      <entry key="H2" value="109.98436691448089" />
-      <entry key="H4" value="183.17700620878" />
-      <entry key="D1" value="728.6173006202405" />
-      <entry key="W1" value="2002.7278580270925" />
+      <entry key="MS500" value="1.0000000000000004" />
+      <entry key="S2" value="1.0001828986925447" />
+      <entry key="S5" value="1.061463947379169" />
+      <entry key="S10" value="1.4819797303087157" />
+      <entry key="S30" value="3.385345018342003" />
+      <entry key="S60" value="5.8756137553220515" />
+      <entry key="M2" value="10.069439161996115" />
+      <entry key="M5" value="19.493649118860464" />
+      <entry key="M10" value="29.12494724721409" />
+      <entry key="M15" value="35.16323135838597" />
+      <entry key="M30" value="47.84624208446648" />
+      <entry key="H1" value="72.437115108316" />
+      <entry key="H2" value="122.6997597639279" />
+      <entry key="H4" value="203.12289404767617" />
+      <entry key="D1" value="765.4728177640584" />
+      <entry key="W1" value="2061.521957401901" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.144641055118334E-152" />
-      <entry key="MS500" value="5.528147982958273E-31" />
-      <entry key="S2" value="3.171851095062438E-8" />
-      <entry key="S5" value="0.0014386578572634806" />
-      <entry key="S10" value="0.06120275316315492" />
-      <entry key="S30" value="1.0680371695357103" />
-      <entry key="S60" value="2.816234417256005" />
-      <entry key="M2" value="6.251856844661718" />
-      <entry key="M5" value="15.910934974938089" />
-      <entry key="M10" value="27.834370926246816" />
-      <entry key="M15" value="38.171806424173184" />
-      <entry key="M30" value="72.36396320870816" />
-      <entry key="H1" value="167.65450077942967" />
-      <entry key="H2" value="414.7986841342171" />
-      <entry key="H4" value="838.4318341597697" />
-      <entry key="D1" value="2650.9088977609354" />
-      <entry key="W1" value="5805.831841909742" />
+      <entry key="MS100" value="5.749739778951451E-7" />
+      <entry key="MS500" value="0.05648467226334927" />
+      <entry key="S2" value="0.5222758992503577" />
+      <entry key="S5" value="1.4006534019608032" />
+      <entry key="S10" value="3.4254668978198173" />
+      <entry key="S30" value="9.842836435414648" />
+      <entry key="S60" value="15.501091442249335" />
+      <entry key="M2" value="23.12159377092932" />
+      <entry key="M5" value="40.10045336326137" />
+      <entry key="M10" value="59.889809585132774" />
+      <entry key="M15" value="73.30189810084322" />
+      <entry key="M30" value="102.13726627600876" />
+      <entry key="H1" value="167.09619187947" />
+      <entry key="H2" value="361.0948177937421" />
+      <entry key="H4" value="765.5199495620984" />
+      <entry key="D1" value="2675.2610223649044" />
+      <entry key="W1" value="5918.798272786322" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
