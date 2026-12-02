@@ -1,4 +1,4 @@
-# sol-de-verao
+# Sol De Verão
 API RESTful Sol de Verão (Comércio Local)
 
 Modelo Lógico
