@@ -5,13 +5,107 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="33763e01-8677-4bfb-af1a-65af34c967ef" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/exception/FileStorageException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/controllers/ProductController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/controllers/ProductController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/exception/handler/CustomResponseHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/exception/handler/CustomResponseHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/exporter/impl/XlsxExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/exporter/impl/XlsxExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/factory/FileImporterFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/factory/FileImporterFactory.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/impl/XlsxImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/file/importer/impl/XlsxImporter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/services/ProductService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projeto/sol_de_verao/services/ProductService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/application.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/Startup.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/config/OpenAPIConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/CategoryController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/CustomerController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/EmployeeController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/InventoryController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/ProductController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/PurchaseController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/SaleController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/docs/CategoryControllerDocs.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/docs/CustomerControllerDocs.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/docs/EmployeeControllerDocs.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/docs/InventoryControllerDocs.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/docs/ProductControllerDocs.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/docs/PurchaseControllerDocs.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/controllers/docs/SaleControllerDocs.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/CategoryDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/CustomerDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/EmployeeDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/InventoryDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/PaymentDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/ProductDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/ProductPurchaseDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/ProductQuantityPurchaseDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/ProductQuantitySaleDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/ProductSaleDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/PurchaseDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/SaleDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/createDTO/CategoryCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/createDTO/CustomerCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/createDTO/EmployeeCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/createDTO/InventoryCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/createDTO/ProductCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/createDTO/ProductPurchaseCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/createDTO/ProductSaleCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/internal/CustomerDTORes.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/dto/internal/EmployeeDTORes.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/exception/CreditNotAvailableException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/exception/DatabaseIntegrationException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/exception/ExceptionResponse.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/exception/InvalidPaymentMethodException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/exception/handler/CustomResponseHandler.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/file/MediaTypes.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/file/exporter/contract/ProductExporter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/file/exporter/factory/FileExporterFactory.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/file/exporter/impl/XlsxExporter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/mapper/ObjectMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/AccountsPayable.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/AccountsReceivable.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Category.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Customer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Customers_Log.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Employee.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Inventory.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Product.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/ProductPurchase.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/ProductSale.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Product_Log.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Purchase.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/Sale.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/enums/Actions.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/enums/PaymentMethod.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/model/enums/TypeCustomer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/AccountsPayableRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/AccountsReceivableRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/CategoryRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/CustomerLogRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/CustomerRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/EmployeeRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/InventoryRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/ProductLogRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/ProductPurchaseRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/ProductRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/ProductSaleRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/PurchaseRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/repository/SaleRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/services/CategoryService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/services/CustomerService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/services/EmployeeService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/services/InventoryService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/services/ProductService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/services/PurchaseService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/projeto/sol_de_verao/services/SaleService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/db/migration/V1__Create_Tables.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/sol-de-verao-0.0.1-SNAPSHOT.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/sol-de-verao-0.0.1-SNAPSHOT.jar.original" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-com.projeto.sol_de_verao.unitTests.CustomerServiceTest.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/com.projeto.sol_de_verao.unitTests.CustomerServiceTest.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/com/projeto/sol_de_verao/unitTests/CustomerServiceTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/com/projeto/sol_de_verao/unitTests/Mock/MockCustomer.class" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,61 +142,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="5.60315938539886E-36" />
-      <entry key="MS500" value="1.5488921192737426E-7" />
-      <entry key="S2" value="0.03695206141560575" />
-      <entry key="S5" value="0.623181562582774" />
-      <entry key="S10" value="2.177027715113841" />
-      <entry key="S30" value="6.660540565943847" />
-      <entry key="S60" value="9.790544288915495" />
-      <entry key="M2" value="13.180979077212177" />
-      <entry key="M5" value="20.710639851060094" />
-      <entry key="M10" value="30.853552145213598" />
-      <entry key="M15" value="38.21631010306872" />
-      <entry key="M30" value="54.35238542353403" />
-      <entry key="H1" value="94.71238890610759" />
-      <entry key="H2" value="238.44274682644462" />
-      <entry key="H4" value="562.435867370772" />
-      <entry key="D1" value="1909.8099501826946" />
-      <entry key="W1" value="3857.2842416813623" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000886514154768" />
+      <entry key="S2" value="1.1745116499611221" />
+      <entry key="S5" value="2.0863784184246166" />
+      <entry key="S10" value="3.0826833904174986" />
+      <entry key="S30" value="4.450114136555505" />
+      <entry key="S60" value="5.074876745351116" />
+      <entry key="M2" value="5.493051442303211" />
+      <entry key="M5" value="6.270632961263506" />
+      <entry key="M10" value="9.263353112164749" />
+      <entry key="M15" value="14.036126862390564" />
+      <entry key="M30" value="30.861497235887082" />
+      <entry key="H1" value="69.69968605223997" />
+      <entry key="H2" value="197.6394447104" />
+      <entry key="H4" value="507.5504013237108" />
+      <entry key="D1" value="1884.5327952204107" />
+      <entry key="W1" value="3862.696398506217" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000000004" />
-      <entry key="S2" value="1.0001828986925447" />
-      <entry key="S5" value="1.061463947379169" />
-      <entry key="S10" value="1.4819797303087157" />
-      <entry key="S30" value="3.385345018342003" />
-      <entry key="S60" value="5.8756137553220515" />
-      <entry key="M2" value="10.069439161996115" />
-      <entry key="M5" value="19.493649118860464" />
-      <entry key="M10" value="29.12494724721409" />
-      <entry key="M15" value="35.16323135838597" />
-      <entry key="M30" value="47.84624208446648" />
-      <entry key="H1" value="72.437115108316" />
-      <entry key="H2" value="122.6997597639279" />
-      <entry key="H4" value="203.12289404767617" />
-      <entry key="D1" value="765.4728177640584" />
-      <entry key="W1" value="2061.521957401901" />
+      <entry key="MS100" value="4.3339595644339033E-60" />
+      <entry key="MS500" value="1.3408400421131788E-12" />
+      <entry key="S2" value="0.0010760792147232526" />
+      <entry key="S5" value="0.06497371469858497" />
+      <entry key="S10" value="0.25489978129887847" />
+      <entry key="S30" value="0.6411665893928866" />
+      <entry key="S60" value="0.8806367585047883" />
+      <entry key="M2" value="1.1827975966595758" />
+      <entry key="M5" value="1.593804934617787" />
+      <entry key="M10" value="2.8814472930005133" />
+      <entry key="M15" value="5.868559429661503" />
+      <entry key="M30" value="18.23067310819455" />
+      <entry key="H1" value="44.40058037383692" />
+      <entry key="H2" value="96.019871806234" />
+      <entry key="H4" value="179.9676854643746" />
+      <entry key="D1" value="751.1609129280013" />
+      <entry key="W1" value="2057.8020765145793" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.749739778951451E-7" />
-      <entry key="MS500" value="0.05648467226334927" />
-      <entry key="S2" value="0.5222758992503577" />
-      <entry key="S5" value="1.4006534019608032" />
-      <entry key="S10" value="3.4254668978198173" />
-      <entry key="S30" value="9.842836435414648" />
-      <entry key="S60" value="15.501091442249335" />
-      <entry key="M2" value="23.12159377092932" />
-      <entry key="M5" value="40.10045336326137" />
-      <entry key="M10" value="59.889809585132774" />
-      <entry key="M15" value="73.30189810084322" />
-      <entry key="M30" value="102.13726627600876" />
-      <entry key="H1" value="167.09619187947" />
-      <entry key="H2" value="361.0948177937421" />
-      <entry key="H4" value="765.5199495620984" />
-      <entry key="D1" value="2675.2610223649044" />
-      <entry key="W1" value="5918.798272786322" />
+      <entry key="MS100" value="0.42928271821887687" />
+      <entry key="MS500" value="0.8444147368479794" />
+      <entry key="S2" value="1.0855041651272213" />
+      <entry key="S5" value="1.9737431072547411" />
+      <entry key="S10" value="3.081420458543544" />
+      <entry key="S30" value="4.811683005651316" />
+      <entry key="S60" value="5.736574284016876" />
+      <entry key="M2" value="6.533281107387984" />
+      <entry key="M5" value="7.796177358570977" />
+      <entry key="M10" value="12.105064588678903" />
+      <entry key="M15" value="19.871061902642015" />
+      <entry key="M30" value="49.058731646782476" />
+      <entry key="H1" value="114.06281735374402" />
+      <entry key="H2" value="293.6196908414708" />
+      <entry key="H4" value="687.4825457313292" />
+      <entry key="D1" value="2635.6721680360924" />
+      <entry key="W1" value="5920.490533684633" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -164,11 +258,11 @@
       <recent name="com.projeto.sol_de_verao.unitTests" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.projeto.sol_de_verao.exception" />
       <recent name="com.projeto.sol_de_verao.dto" />
       <recent name="com.projeto.sol_de_verao.dto.createDTO" />
       <recent name="com.projeto.sol_de_verao.dto.internal" />
       <recent name="com.projeto.sol_de_verao.services" />
-      <recent name="com.projeto.sol_de_verao.controllers" />
     </key>
   </component>
   <component name="RunManager">
