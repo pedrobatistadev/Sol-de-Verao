@@ -95,13 +95,25 @@
 			<artifactId>spring-hateoas</artifactId>
 		</dependency>
 
-		<!-- Apache POI (Microsoft Office) -->
+		<!-- Apache POI & Commons (Microsoft Office) -->
 
 		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi-ooxml</artifactId>
 			<version>5.3.0</version>
 			<scope>compile</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.18.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-csv</artifactId>
+			<version>1.12.0</version>
 		</dependency>
 
 	</dependencies>
