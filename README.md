@@ -7,7 +7,7 @@ Modelo Lógico
 
 Em breve Documentação API & Docker !
 
-Url DockerHub: [hub.docker.com/repository/docker/pedrobatistadev/sol-de-verao/general](url)
+Url DockerHub: [https://hub.docker.com/repository/docker/pedrobatistadev/sol-de-verao/general](url)
 
 README temporário.
 
