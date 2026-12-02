@@ -65,11 +65,11 @@ public class XlsxImporter implements ProductImporter {
 
         product.setCategory(ObjectMapper.parseObject(category.get(), CategoryDTO.class));
         product.setUnitPrice(BigDecimal.valueOf(row.getCell(2).getNumericCellValue()));
-        product.setQuantity(row.getCell(3).getColumnIndex());
+        product.setQuantity((int)row.getCell(3).getNumericCellValue());
 
         var inventory = inventoryRepository.findByName(row.getCell(4).getStringCellValue());
 
-        product.setInventory(ObjectMapper.parseObject(inventory, InventoryDTO.class));
+        product.setInventory(ObjectMapper.parseObject(inventory.get(), InventoryDTO.class));
         product.setEnabled(true);
         product.setCreationDate(new Date());
 
