@@ -63,7 +63,7 @@ public class ProductController implements ProductControllerDocs {
         return service.massCreation(file);
     }
 
-    @GetMapping(value = "/exportPage", produces = MediaTypes.APPLICATION_XLSX_VALUE)
+    @GetMapping(value = "/exportPage", produces = {MediaTypes.APPLICATION_XLSX_VALUE, MediaTypes.APPLICATION_CSV_VALUE})
     public ResponseEntity<Resource> exporter(@RequestParam(value = "page", defaultValue = "0") Integer page,
                                              @RequestParam(value = "size", defaultValue = "12") Integer size,
                                              @RequestParam(value = "direction", defaultValue = "asc") String direction,
