@@ -2,11 +2,10 @@ package com.projeto.sol_de_verao.controllers;
 
 import com.projeto.sol_de_verao.controllers.docs.AuthControllerDocs;
 import com.projeto.sol_de_verao.dto.security.AccountCredentialsDTO;
-import com.projeto.sol_de_verao.services.AuthServices;
+import com.projeto.sol_de_verao.services.AuthService;
 import io.micrometer.common.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController implements AuthControllerDocs {
 
     @Autowired
-    AuthServices service;
+    AuthService service;
 
     @PostMapping(value = "/signin")
     @Override

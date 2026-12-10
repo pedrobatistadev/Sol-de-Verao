@@ -1,5 +1,10 @@
-server:
-  port: 80
+#server:
+#  port: 80
+security:
+  jwt:
+    token:
+      secret-key: ${SECRET_KEY}
+      expire-length: 3600000
 spring:
   application:
     name: sol-de-verao
