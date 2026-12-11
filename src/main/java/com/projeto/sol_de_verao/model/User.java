@@ -20,7 +20,8 @@ public class User implements UserDetails, Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "employee_id")
+    @OneToOne
+    @JoinColumn(name = "employee_id")
     private Employee employee;
 
     @Column(name = "user_name", unique = true)
@@ -66,12 +67,12 @@ public class User implements UserDetails, Serializable {
 
     @Override
     public String getPassword() {
-        return "";
+        return this.password;
     }
 
     @Override
     public String getUsername() {
-        return "";
+        return this.userName;
     }
 
     @Override
