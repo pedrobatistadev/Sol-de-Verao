@@ -71,7 +71,7 @@ public class CustomResponseHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public final ResponseEntity<ExceptionResponse> handlerArgumentNotValidException(MethodArgumentNotValidException ex, WebRequest request) {
         String data = sdf.format(new Date());
-        ExceptionResponse response = new ExceptionResponse(ex.getFieldError().getDefaultMessage(), request.getDescription(false), data);
+        ExceptionResponse response = new ExceptionResponse(ex.getMessage(), request.getDescription(false), data);
 
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
@@ -79,7 +79,15 @@ public class CustomResponseHandler {
     @ExceptionHandler(InvalidJwtAuthenticationException.class)
     public final ResponseEntity<ExceptionResponse> handlerJwtException(MethodArgumentNotValidException ex, WebRequest request) {
         String data = sdf.format(new Date());
-        ExceptionResponse response = new ExceptionResponse(ex.getFieldError().getDefaultMessage(), request.getDescription(false), data);
+        ExceptionResponse response = new ExceptionResponse(ex.getMessage(), request.getDescription(false), data);
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
+    }
+
+    @ExceptionHandler(RequiredObjectNullException.class)
+    public final ResponseEntity<ExceptionResponse> handlerObjectNullException(MethodArgumentNotValidException ex, WebRequest request) {
+        String data = sdf.format(new Date());
+        ExceptionResponse response = new ExceptionResponse(ex.getMessage(), request.getDescription(false), data);
 
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
     }
