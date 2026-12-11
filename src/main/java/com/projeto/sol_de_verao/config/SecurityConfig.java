@@ -62,7 +62,10 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests
                         .requestMatchers("/swagger-ui/**",
-                                "/v3/api-docs/**").permitAll()
+                                "/v3/api-docs/**",
+                                "/auth/createUser",
+                                "auth/signin",
+                                "auth/refresh/**").permitAll()
                         .requestMatchers("/v1/**").authenticated()
                         .requestMatchers("/users").denyAll())
                 .cors(cors -> {})
