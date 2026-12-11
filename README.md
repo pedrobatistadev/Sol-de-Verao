@@ -3,7 +3,7 @@ API RESTful Sol de Verão (Comércio Local)
 
 Modelo Lógico
 
-<img width="1582" height="956" alt="image" src="https://github.com/user-attachments/assets/e2198203-5a65-453d-a1a5-24f996b2545b" />
+<img width="1577" height="941" alt="image" src="https://github.com/user-attachments/assets/0ab4b741-c7b4-486e-9bd4-6a04ca3cfaca" />
 
 Em breve Documentação API & Docker !
 
