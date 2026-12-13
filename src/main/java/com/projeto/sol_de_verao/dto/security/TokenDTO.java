@@ -1,5 +1,8 @@
 package com.projeto.sol_de_verao.dto.security;
 
+import com.fasterxml.jackson.annotation.JsonFilter;
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import java.util.Date;
 import java.util.Objects;
 
@@ -7,8 +10,13 @@ public class TokenDTO {
 
     private String username;
     private Boolean authenticated;
+
+    @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     private Date created;
+
+    @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     private Date expiration;
+
     private String accessToken;
     private String refreshToken;
 
