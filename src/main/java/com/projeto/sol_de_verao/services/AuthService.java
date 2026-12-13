@@ -34,6 +34,9 @@ public class AuthService {
     Logger logger = LoggerFactory.getLogger(AuthService.class);
 
     @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
     private AuthenticationManager authenticationManager;
 
     @Autowired
@@ -79,21 +82,6 @@ public class AuthService {
         return ResponseEntity.ok(token);
     }
 
-    private String generateHashedPassword(String password) {
-        PasswordEncoder pbkdf2Encoder = new Pbkdf2PasswordEncoder(
-                "",
-                8,
-                185000,
-                Pbkdf2PasswordEncoder.SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256);
-
-        Map<String, PasswordEncoder> encoders = new HashMap<>();
-        encoders.put("pbkdf2", pbkdf2Encoder);
-        DelegatingPasswordEncoder passwordEncoder = new DelegatingPasswordEncoder("pbkdf2", encoders);
-
-        passwordEncoder.setDefaultPasswordEncoderForMatches(pbkdf2Encoder);
-        return passwordEncoder.encode(password);
-    }
-
     public AccountCredentialsDTO create(AccountCredentialsCreateDTO user) {
         if (user == null) {
             throw new RequiredObjectNullException();
@@ -106,7 +94,7 @@ public class AuthService {
 
         entity.setEmployee(employee);
         entity.setUserName(user.getUsername());
-        entity.setPassword(generateHashedPassword(user.getPassword()));
+        entity.setPassword(passwordEncoder.encode(user.getPassword()));
         entity.setAccountNonExpired(true);
         entity.setAccountNonLocked(true);
         entity.setCredentialsNonExpired(true);
