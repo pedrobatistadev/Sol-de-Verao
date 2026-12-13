@@ -6,7 +6,7 @@ CREATE TABLE permissions (
 CREATE TABLE users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     employee_id BIGINT NOT NULL,
-    username VARCHAR(45) NOT NULL,
+    user_name VARCHAR(45) NOT NULL,
     password VARCHAR(255) NOT NULL,
    account_non_expired BIT(1) NOT NULL DEFAULT b'1',
     account_non_locked BIT(1) NOT NULL DEFAULT b'1',
@@ -14,7 +14,7 @@ CREATE TABLE users (
     enabled BIT(1) NOT NULL DEFAULT b'1',
     creation_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT uk_users_username UNIQUE (username),
+    CONSTRAINT uk_users_username UNIQUE (user_name),
 
     CONSTRAINT fk_users_employee
         FOREIGN KEY (employee_id)

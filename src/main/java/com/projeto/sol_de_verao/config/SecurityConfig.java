@@ -64,8 +64,8 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**",
                                 "/v3/api-docs/**",
                                 "/auth/createUser",
-                                "auth/signin",
-                                "auth/refresh/**").permitAll()
+                                "/auth/signin",
+                                "/auth/refresh/**").permitAll()
                         .requestMatchers("/v1/**").authenticated()
                         .requestMatchers("/users").denyAll())
                 .cors(cors -> {})

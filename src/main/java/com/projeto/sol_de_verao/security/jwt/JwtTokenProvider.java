@@ -66,8 +66,8 @@ public class JwtTokenProvider {
         return createAccessToken(username, roles);
     }
 
-    private boolean refreshTokenContainsBearer(String refreshToken) {
-        return StringUtils.isNotBlank(refreshToken) && refreshToken.startsWith("Bearer ");
+    private boolean refreshTokenContainsBearer(String token) {
+        return StringUtils.isNotBlank(token) && token.startsWith("Bearer ");
     }
 
     private String getRefreshToken(String username, List<String> roles, Date now) {
@@ -99,8 +99,7 @@ public class JwtTokenProvider {
     }
 
     private DecodedJWT decodedToken(String token) {
-        Algorithm algorithm1 = Algorithm.HMAC256(secretKey.getBytes());
-        JWTVerifier verifier = JWT.require(algorithm1).build();
+        JWTVerifier verifier = JWT.require(algorithm).build();
         DecodedJWT decodedJWT = verifier.verify(token);
         return decodedJWT;
     }
