@@ -1,11 +1,10 @@
-package com.projeto.sol_de_verao.file.importer.impl;
+package com.projeto.sol_de_verao.file.importer.impl.xlsx;
 
 import com.projeto.sol_de_verao.dto.CategoryDTO;
 import com.projeto.sol_de_verao.dto.InventoryDTO;
 import com.projeto.sol_de_verao.dto.ProductDTO;
-import com.projeto.sol_de_verao.file.importer.contract.ProductImporter;
+import com.projeto.sol_de_verao.file.importer.contract.Importer;
 import com.projeto.sol_de_verao.mapper.ObjectMapper;
-import com.projeto.sol_de_verao.model.Category;
 import com.projeto.sol_de_verao.repository.CategoryRepository;
 import com.projeto.sol_de_verao.repository.InventoryRepository;
 import org.apache.poi.ss.usermodel.CellType;
@@ -24,7 +23,7 @@ import java.util.Iterator;
 import java.util.List;
 
 @Component
-public class XlsxImporter implements ProductImporter {
+public class ProductXlsxImporter implements Importer<ProductDTO> {
 
     @Autowired
     private CategoryRepository categoryRepository;

@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
-public interface ProductImporter {
+public interface Importer<T> {
 
-    List<ProductDTO> importFile(InputStream inputStream) throws IOException;
+    List<T> importFile(InputStream inputStream) throws IOException;
 }

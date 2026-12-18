@@ -1,9 +1,9 @@
-package com.projeto.sol_de_verao.file.importer.impl;
+package com.projeto.sol_de_verao.file.importer.impl.csv;
 
 import com.projeto.sol_de_verao.dto.CategoryDTO;
 import com.projeto.sol_de_verao.dto.InventoryDTO;
 import com.projeto.sol_de_verao.dto.ProductDTO;
-import com.projeto.sol_de_verao.file.importer.contract.ProductImporter;
+import com.projeto.sol_de_verao.file.importer.contract.Importer;
 import com.projeto.sol_de_verao.mapper.ObjectMapper;
 import com.projeto.sol_de_verao.repository.CategoryRepository;
 import com.projeto.sol_de_verao.repository.InventoryRepository;
@@ -21,7 +21,7 @@ import java.util.Date;
 import java.util.List;
 
 @Component
-public class CsvImporter implements ProductImporter {
+public class ProductCsvImporter implements Importer<ProductDTO> {
 
     @Autowired
     private CategoryRepository categoryRepository;
