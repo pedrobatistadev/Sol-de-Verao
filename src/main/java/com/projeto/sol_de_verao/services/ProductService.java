@@ -1,18 +1,14 @@
 package com.projeto.sol_de_verao.services;
 
-import com.projeto.sol_de_verao.controllers.InventoryController;
 import com.projeto.sol_de_verao.controllers.ProductController;
-import com.projeto.sol_de_verao.dto.EmployeeDTO;
-import com.projeto.sol_de_verao.dto.InventoryDTO;
 import com.projeto.sol_de_verao.dto.ProductDTO;
-import com.projeto.sol_de_verao.dto.createDTO.InventoryCreateDTO;
 import com.projeto.sol_de_verao.dto.createDTO.ProductCreateDTO;
 import com.projeto.sol_de_verao.exception.DatabaseIntegrationException;
 import com.projeto.sol_de_verao.exception.FileStorageException;
-import com.projeto.sol_de_verao.file.exporter.contract.ProductExporter;
-import com.projeto.sol_de_verao.file.exporter.factory.FileExporterFactory;
-import com.projeto.sol_de_verao.file.importer.contract.ProductImporter;
-import com.projeto.sol_de_verao.file.importer.factory.FileImporterFactory;
+import com.projeto.sol_de_verao.file.exporter.contract.Exporter;
+import com.projeto.sol_de_verao.file.exporter.factory.ProductExporterFactory;
+import com.projeto.sol_de_verao.file.importer.contract.Importer;
+import com.projeto.sol_de_verao.file.importer.factory.ProductImporterFactory;
 import com.projeto.sol_de_verao.mapper.ObjectMapper;
 import com.projeto.sol_de_verao.model.*;
 import com.projeto.sol_de_verao.model.enums.Actions;
@@ -20,7 +16,6 @@ import com.projeto.sol_de_verao.repository.CategoryRepository;
 import com.projeto.sol_de_verao.repository.InventoryRepository;
 import com.projeto.sol_de_verao.repository.ProductLogRepository;
 import com.projeto.sol_de_verao.repository.ProductRepository;
-import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.apache.coyote.BadRequestException;
@@ -28,18 +23,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PagedResourcesAssembler;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.PagedModel;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.swing.*;
-import java.awt.*;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Date;
@@ -67,10 +58,10 @@ public class ProductService {
     private ProductLogRepository repositoryLog;
 
     @Autowired
-    private FileExporterFactory exporter;
+    private ProductExporterFactory exporter;
 
     @Autowired
-    private FileImporterFactory importer;
+    private ProductImporterFactory importer;
 
     @Autowired
     public PagedResourcesAssembler assembler;
@@ -157,8 +148,8 @@ public class ProductService {
         var productsDTO = products.map((prod) -> ObjectMapper.parseObject(prod, ProductDTO.class)).getContent();
 
         try {
-            ProductExporter exporter = this.exporter.getExporter(acceptHeader);
-            return exporter.exportProduct(productsDTO);
+            Exporter<ProductDTO> exporter = this.exporter.getExporter(acceptHeader);
+            return exporter.export(productsDTO);
         } catch (Exception e) {
             throw new RuntimeException("Error during file export!", e);
         }
@@ -171,7 +162,7 @@ public class ProductService {
 
         try(InputStream inputStream = file.getInputStream()) {
              String filename = Optional.ofNullable(file.getOriginalFilename()).orElseThrow(() -> new BadRequestException("File name cannot be null"));
-             ProductImporter importer = this.importer.getImporter(filename);
+             Importer<ProductDTO> importer = this.importer.getImporter(filename);
 
              List<Product> entities = importer.importFile(inputStream).stream()
                      .map((prod) -> repository.save(ObjectMapper.parseObject(prod, Product.class))).toList();
