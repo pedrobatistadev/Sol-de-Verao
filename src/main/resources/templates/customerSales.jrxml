@@ -1,0 +1,133 @@
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 7.0.1-573496633c2b4074e32f433154b543003f7d2498  -->
+<jasperReport name="customerSales" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="329b9c12-be52-4ec4-8257-31ffb6d52add">
+	<property name="com.jaspersoft.studio.data.sql.tables" value="c29sX2RlX3ZlcmFvLmN1c3RvbWVycyBBUyAsMjMsMTEsY2NiZjNmNjItZGEwZS00Y2IxLThlOWQt&#xa;ZjJkMjJlNGE3ZDFiOw=="/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MySQL Connection"/>
+	<parameter name="CUSTOMER_ID" class="java.lang.String"/>
+	<parameter name="SUB_REPORT_DATA_SOURCE" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<query language="SQL"><![CDATA[SELECT id,
+	name,
+	credit,
+	type,
+	enabled,
+	creation_date AS creationDate
+FROM sol_de_verao.customers
+WHERE id = $P{CUSTOMER_ID}]]></query>
+	<field name="id" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customers"/>
+	</field>
+	<field name="name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="name"/>
+		<property name="com.jaspersoft.studio.field.label" value="name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customers"/>
+	</field>
+	<field name="credit" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="credit"/>
+		<property name="com.jaspersoft.studio.field.label" value="credit"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customers"/>
+	</field>
+	<field name="type" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="type"/>
+		<property name="com.jaspersoft.studio.field.label" value="type"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customers"/>
+	</field>
+	<field name="enabled" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="enabled"/>
+		<property name="com.jaspersoft.studio.field.label" value="enabled"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customers"/>
+	</field>
+	<field name="creationDate" class="java.util.Date">
+		<property name="com.jaspersoft.studio.field.name" value="creation_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="creationDate"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customers"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="340" splitType="Stretch">
+		<element kind="staticText" uuid="362c1583-4b59-447a-9ac2-a490ec73505d" x="49" y="210" width="40" height="20" fontSize="12.0" bold="true">
+			<text><![CDATA[Code:]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="81576765-a201-41e5-ae33-888ae6838d95"/>
+		</element>
+		<element kind="textField" uuid="32540e7e-d1f6-4316-9f91-46e9176d6642" x="89" y="210" width="50" height="20" fontSize="12.0" hTextAlign="Left">
+			<expression><![CDATA[$F{id}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="81576765-a201-41e5-ae33-888ae6838d95"/>
+		</element>
+		<element kind="staticText" uuid="142547ce-dff8-4033-a155-dec7b8bc61ff" x="49" y="230" width="40" height="20" fontSize="12.0" bold="true">
+			<text><![CDATA[Name:]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b93d6f89-bcf8-4bb4-959e-ea2e5c2b2857"/>
+		</element>
+		<element kind="textField" uuid="5efc3a60-3708-4eb2-a90f-cd9530277a37" x="89" y="230" width="80" height="20" fontSize="12.0" hTextAlign="Left">
+			<expression><![CDATA[$F{name}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b93d6f89-bcf8-4bb4-959e-ea2e5c2b2857"/>
+		</element>
+		<element kind="staticText" uuid="5d4db56a-c79f-47a3-8763-1726592e3d61" x="49" y="250" width="50" height="20" fontSize="12.0" bold="true">
+			<text><![CDATA[Credit:]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cdde7eca-1551-4242-8d06-5d993768685d"/>
+		</element>
+		<element kind="textField" uuid="2033668b-837a-4ee2-af07-c0ceb94c148b" x="99" y="250" width="80" height="20" fontSize="12.0" linkType="None" linkTarget="Self" hTextAlign="Left">
+			<expression><![CDATA[$F{credit} == true ? "Yes" : "No"]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cdde7eca-1551-4242-8d06-5d993768685d"/>
+		</element>
+		<element kind="staticText" uuid="36f09e03-1287-40a6-bf6b-4e4a3343eda0" x="49" y="270" width="40" height="20" fontSize="12.0" bold="true">
+			<text><![CDATA[Type:]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9da4e3a8-c97e-46fe-be40-0487aa8adba5"/>
+		</element>
+		<element kind="textField" uuid="970c6dbb-a567-46e5-a098-eea2c37c6139" x="89" y="270" width="80" height="20" fontSize="12.0" hTextAlign="Left">
+			<expression><![CDATA[$F{type}]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9da4e3a8-c97e-46fe-be40-0487aa8adba5"/>
+		</element>
+		<element kind="staticText" uuid="cb140be0-bc62-4265-b7df-26296ee0b8c3" x="49" y="290" width="60" height="20" fontSize="12.0" bold="true">
+			<text><![CDATA[Enabled:]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="52be4cf6-a68d-4df6-9ae9-724f58f45f95"/>
+		</element>
+		<element kind="textField" uuid="50573e53-3b8a-433f-acc6-5e15ab61594f" x="109" y="290" width="30" height="20" fontSize="12.0" hTextAlign="Left">
+			<expression><![CDATA[$F{enabled} == true ? "Yes" : "No"]]></expression>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="52be4cf6-a68d-4df6-9ae9-724f58f45f95"/>
+		</element>
+		<element kind="staticText" uuid="9dff9537-64c8-42bf-a977-a3f551c97502" x="49" y="310" width="90" height="20" fontSize="12.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Creation Date:]]></text>
+		</element>
+		<element kind="textField" uuid="82a7d59f-5d29-4e01-9c20-321fb2cbbdfb" x="139" y="310" width="110" height="20" fontSize="12.0" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy HH:MM").format($F{creationDate})]]></expression>
+		</element>
+		<element kind="rectangle" uuid="b80fdf57-3f9f-4f35-acd0-5495d4d82de9" mode="Transparent" x="40" y="200" width="470" height="140" forecolor="#E6B927" radius="10">
+			<pen lineWidth="3.0"/>
+		</element>
+		<element kind="staticText" uuid="64c0afdb-00e9-44a7-b13b-d117ede8e188" x="0" y="100" width="555" height="94" forecolor="#FFB303" fontName="Lucida Handwriting" fontSize="60.0" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Sol de Verão]]></text>
+		</element>
+		<element kind="image" uuid="e1b80119-cc80-4e67-99a0-73693461bb78" x="224" y="0" width="100" height="100">
+			<expression><![CDATA["https://static.vecteezy.com/system/resources/previews/028/650/884/non_2x/sun-summer-vacation-png.png"]]></expression>
+		</element>
+	</title>
+	<detail>
+		<band height="102" splitType="Stretch">
+			<element kind="subreport" uuid="a1a9cfcf-6a63-4b63-a22b-0d19c85f71d6" x="0" y="22" width="555" height="80">
+				<dataSourceExpression><![CDATA[$P{SUB_REPORT_DATA_SOURCE}]]></dataSourceExpression>
+				<expression><![CDATA["sales.jasper"]]></expression>
+				<parameter name="CUSTOMER_ID">
+					<expression><![CDATA[$P{CUSTOMER_ID}]]></expression>
+				</parameter>
+				<parameter name="SUB_REPORT_DATA_SOURCE">
+					<expression><![CDATA[$P{SUB_REPORT_DATA_SOURCE}]]></expression>
+				</parameter>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch">
+		<element kind="staticText" uuid="7a545e93-ef6d-497c-ac7a-8472b3cdb70e" x="0" y="15" width="555" height="30" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[ © Copyright - Pedro Batista - CNPJ: xx.xxx.xxx/00001-xx]]></text>
+		</element>
+	</columnFooter>
+	<pageFooter height="30" splitType="Stretch">
+		<element kind="textField" uuid="143b0194-9fd1-4b3f-8c9c-96f873e75606" x="20" y="0" width="150" height="30" fontSize="12.0" pattern="MMMMM dd, yyyy" vTextAlign="Middle">
+			<expression><![CDATA[new java.text.SimpleDateFormat("d MMMM YYYY", java.util.Locale.ENGLISH).format(new java.util.Date())]]></expression>
+		</element>
+		<element kind="textField" uuid="2fd711ae-7fc4-4c53-a9cb-f26a89867454" x="415" y="0" width="63" height="30" fontSize="12.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="9a24cf16-c842-41ed-a430-00431206f77c" x="480" y="0" width="68" height="30" fontSize="12.0" evaluationTime="Report" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[" of " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

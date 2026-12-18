@@ -1,0 +1,115 @@
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 7.0.1-573496633c2b4074e32f433154b543003f7d2498  -->
+<jasperReport name="sales" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5bab89e0-22c0-4bbc-b632-730e8d38b822">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MySQL Connection"/>
+	<style name="zebraStyle">
+		<conditionalStyle mode="Opaque" backcolor="#CCCACA">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}  % 2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<parameter name="CUSTOMER_ID" class="java.lang.String"/>
+	<parameter name="SUB_REPORT_DATA_SOURCE" class="java.lang.String"/>
+	<query language="SQL"><![CDATA[SELECT 
+	sl.id,
+    ep.name,
+    sl.payment_method,
+    sum(ps.total_value) as total_value,
+    sl.number_of_installment,
+    sl.creation_date
+FROM
+	sales as sl
+    
+INNER JOIN employees as ep ON ep.id = sl.employee_id
+INNER JOIN products_sales as ps ON sl.id = ps.sale_id
+INNER JOIN customers as ct ON ct.id = sl.customer_id
+
+WHERE sl.customer_id = $P{CUSTOMER_ID}
+GROUP BY sl.id;]]></query>
+	<field name="id" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
+	</field>
+	<field name="name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="name"/>
+		<property name="com.jaspersoft.studio.field.label" value="name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="employees"/>
+	</field>
+	<field name="payment_method" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="payment_method"/>
+		<property name="com.jaspersoft.studio.field.label" value="payment_method"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
+	</field>
+	<field name="total_value" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_value"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_value"/>
+	</field>
+	<field name="number_of_installment" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="number_of_installment"/>
+		<property name="com.jaspersoft.studio.field.label" value="number_of_installment"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
+	</field>
+	<field name="creation_date" class="java.util.Date">
+		<property name="com.jaspersoft.studio.field.name" value="creation_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="creation_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
+	</field>
+	<group name="id">
+		<expression><![CDATA[$F{id}]]></expression>
+	</group>
+	<background splitType="Stretch"/>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="staticText" uuid="76325a5d-9463-4de5-8de0-5126e413ec2e" mode="Opaque" x="20" y="0" width="40" height="30" forecolor="#FFFFFF" backcolor="#E6A709" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Code]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6f745fc5-3b18-4c2b-ba33-45875fe6eceb"/>
+		</element>
+		<element kind="staticText" uuid="464198c8-12cf-49b0-be18-4cbeb0cad975" mode="Opaque" x="60" y="0" width="80" height="30" forecolor="#FFFFFF" backcolor="#E6A709" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Employee]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d7d551f4-5325-430f-8a6a-4aae9df07860"/>
+		</element>
+		<element kind="staticText" uuid="dba99150-d5bd-4857-8a9b-11c95a006da5" mode="Opaque" x="140" y="0" width="100" height="30" forecolor="#FFFFFF" backcolor="#E6A709" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Payment Method]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3413cee4-5ca8-490b-8552-55eca4e45c61"/>
+		</element>
+		<element kind="staticText" uuid="2e6554c0-feed-4e77-a08e-b88997bf0952" mode="Opaque" x="240" y="0" width="70" height="30" forecolor="#FFFFFF" backcolor="#E6A709" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Total Value]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5794d4c6-39ed-41e5-87b3-8a7f095bf592"/>
+		</element>
+		<element kind="staticText" uuid="e8dbe533-f726-4aac-aad0-aff2ac8eaeb8" mode="Opaque" x="310" y="0" width="80" height="30" forecolor="#FFFFFF" backcolor="#E6A709" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[N° Installment]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3e71cb7c-2b88-4384-b82e-6ac9cd918cca"/>
+		</element>
+		<element kind="staticText" uuid="304e1eee-e568-4f53-8a86-8efedf20f179" mode="Opaque" x="390" y="0" width="106" height="30" forecolor="#FFFFFF" backcolor="#E6A709" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Date]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6b5321fd-f482-4bbb-9b23-68c03dd3bfd1"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<element kind="textField" uuid="84d451cb-c7cd-4bde-a711-a8a206b9f6ed" x="20" y="0" width="40" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
+				<expression><![CDATA[$F{id}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6f745fc5-3b18-4c2b-ba33-45875fe6eceb"/>
+			</element>
+			<element kind="textField" uuid="df368d05-c206-49b2-b6a1-7b7901619da6" x="60" y="0" width="80" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
+				<expression><![CDATA[$F{name}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d7d551f4-5325-430f-8a6a-4aae9df07860"/>
+			</element>
+			<element kind="textField" uuid="194ed665-b083-4004-941d-b036f79099d8" x="140" y="0" width="100" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
+				<expression><![CDATA[$F{payment_method}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3413cee4-5ca8-490b-8552-55eca4e45c61"/>
+			</element>
+			<element kind="textField" uuid="abc173b3-ac53-4714-a814-a995bc5eab24" x="240" y="0" width="70" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
+				<expression><![CDATA["R$ " + $F{total_value}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5794d4c6-39ed-41e5-87b3-8a7f095bf592"/>
+			</element>
+			<element kind="textField" uuid="25890536-fc06-4afd-b085-ab050aa3392a" x="310" y="0" width="80" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
+				<expression><![CDATA[$F{number_of_installment}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3e71cb7c-2b88-4384-b82e-6ac9cd918cca"/>
+			</element>
+			<element kind="textField" uuid="7bd9c572-f47c-43b3-b58f-37e3656bc6c3" x="390" y="0" width="106" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
+				<expression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format($F{creation_date})]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6b5321fd-f482-4bbb-9b23-68c03dd3bfd1"/>
+			</element>
+		</band>
+	</detail>
+</jasperReport>
