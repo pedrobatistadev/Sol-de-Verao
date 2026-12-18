@@ -1,7 +1,8 @@
-package com.projeto.sol_de_verao.file.exporter.impl;
+package com.projeto.sol_de_verao.file.exporter.impl.xlsx;
 
 import com.projeto.sol_de_verao.dto.ProductDTO;
-import com.projeto.sol_de_verao.file.exporter.contract.ProductExporter;
+import com.projeto.sol_de_verao.file.exporter.contract.Exporter;
+import net.sf.jasperreports.engine.JRException;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.core.io.ByteArrayResource;
@@ -14,12 +15,12 @@ import java.text.SimpleDateFormat;
 import java.util.List;
 
 @Component
-public class XlsxExporter implements ProductExporter {
+public class ProductXlsxExporter implements Exporter<ProductDTO> {
 
     SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
     @Override
-    public Resource exportProduct(List<ProductDTO> products) throws IOException {
+    public Resource export(List<ProductDTO> products) throws IOException {
         try (Workbook workbook = new XSSFWorkbook()) {
             Sheet sheet = workbook.createSheet("Products");
 
@@ -53,6 +54,11 @@ public class XlsxExporter implements ProductExporter {
 
             return new ByteArrayResource(outputStream.toByteArray());
         }
+    }
+
+    @Override
+    public Resource exportSingle(ProductDTO data) throws IOException, JRException {
+        return null;
     }
 
     private CellStyle createHeaderCellStyle(Workbook workbook) {

@@ -1,8 +1,7 @@
-package com.projeto.sol_de_verao.file.exporter.impl;
+package com.projeto.sol_de_verao.file.exporter.impl.csv;
 
 import com.projeto.sol_de_verao.dto.ProductDTO;
-import com.projeto.sol_de_verao.file.exporter.contract.ProductExporter;
-import com.projeto.sol_de_verao.model.Product;
+import com.projeto.sol_de_verao.file.exporter.contract.Exporter;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.springframework.core.io.ByteArrayResource;
@@ -16,10 +15,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Component
-public class CsvExporter implements ProductExporter {
+public class ProductCsvExporter implements Exporter<ProductDTO> {
 
     @Override
-    public Resource exportProduct(List<ProductDTO> products) throws IOException {
+    public Resource export(List<ProductDTO> products) throws IOException {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         OutputStreamWriter writer = new OutputStreamWriter(outputStream, StandardCharsets.UTF_8);
 
@@ -44,5 +43,10 @@ public class CsvExporter implements ProductExporter {
 
         return new ByteArrayResource(outputStream.toByteArray());
 
+    }
+
+    @Override
+    public Resource exportSingle(ProductDTO data) throws IOException {
+        return null;
     }
 }
