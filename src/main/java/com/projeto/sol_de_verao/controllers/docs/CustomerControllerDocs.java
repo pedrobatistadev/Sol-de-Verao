@@ -7,6 +7,9 @@ import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import net.sf.jasperreports.engine.JRException;
+import org.springframework.core.io.Resource;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.PagedModel;
 import org.springframework.http.MediaType;
@@ -14,6 +17,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.io.IOException;
 
 public interface CustomerControllerDocs {
     
@@ -34,6 +39,10 @@ public interface CustomerControllerDocs {
     @Operation(summary = "Delete Customer", description = "Delete Customer", tags = {"Customer"}, responses = {
             @ApiResponse(description = "Success", responseCode = "204")})
     ResponseEntity<?> delete(@PathVariable Long id);
+
+    @Operation(summary = "Exporter Customer", description = "Exporter Customer", tags = {"Customer"}, responses = {
+            @ApiResponse(description = "Success", responseCode = "200")})
+    ResponseEntity<Resource> exportCustomer(@PathVariable Long id, HttpServletRequest request) throws JRException, IOException;
 
     @Operation(summary = "Updating Customer", description = "Updating Customer", tags = {"Customer"}, responses = {
             @ApiResponse(description = "Success", responseCode = "200", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = CustomerDTO.class))))})

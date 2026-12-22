@@ -19,7 +19,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 public interface ProductControllerDocs {
@@ -42,7 +44,11 @@ public interface ProductControllerDocs {
             @ApiResponse(description = "Success", responseCode = "204")})
     ResponseEntity<?> delete(@PathVariable Long id);
 
-    @Operation(summary = "Update Product", description = "Update Product", tags = {"Product"}, responses = {
+    @Operation(summary = "Importer Product", description = "Importer Product", tags = {"Product"}, responses = {
+            @ApiResponse(description = "Success", responseCode = "200")})
+    List<ProductDTO> massCreation(@RequestParam("file") MultipartFile file) throws IOException;
+
+        @Operation(summary = "Update Product", description = "Update Product", tags = {"Product"}, responses = {
             @ApiResponse(description = "Success", responseCode = "200", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = ProductDTO.class))))})
     ResponseEntity<ProductDTO> update(@PathVariable Long id, @RequestBody ProductCreateDTO productCreateDTO);
 

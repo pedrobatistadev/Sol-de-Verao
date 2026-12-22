@@ -6,19 +6,22 @@ import com.projeto.sol_de_verao.dto.CustomerDTO;
 import com.projeto.sol_de_verao.dto.createDTO.CustomerCreateDTO;
 import com.projeto.sol_de_verao.dto.createDTO.CustomerCreateDTO;
 import com.projeto.sol_de_verao.services.CustomerService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import net.sf.jasperreports.engine.JRException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.MediaTypes;
 import org.springframework.hateoas.PagedModel;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -46,6 +49,18 @@ public class CustomerController implements CustomerControllerDocs {
     @Override
     public ResponseEntity<CustomerDTO> update(@PathVariable Long id, @Valid @RequestBody CustomerCreateDTO customerCreateDTO) {
         return ResponseEntity.status(HttpStatus.OK).body(service.update(id, customerCreateDTO));
+    }
+
+    @GetMapping(value = "/export/{id}", produces = {MediaType.APPLICATION_PDF_VALUE})
+    @Override
+    public ResponseEntity<Resource> exportCustomer(@PathVariable Long id, HttpServletRequest request) throws JRException, IOException {
+
+        String acceptHeader = request.getHeader(HttpHeaders.ACCEPT);
+
+        Resource file = service.exportCustomer(id, acceptHeader);
+
+        return ResponseEntity.status(HttpStatus.OK).contentType(MediaType.parseMediaType(acceptHeader))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=customerSale.pdf").body(file);
     }
 
     @PatchMapping(value = "/{id}", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
@@ -82,4 +97,5 @@ public class CustomerController implements CustomerControllerDocs {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
 }
