@@ -4,14 +4,17 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MySQL Connection"/>
 	<parameter name="CUSTOMER_ID" class="java.lang.String"/>
 	<parameter name="SUB_REPORT_DATA_SOURCE" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<query language="SQL"><![CDATA[SELECT id,
-	name,
-	credit,
-	type,
-	enabled,
-	creation_date AS creationDate
-FROM sol_de_verao.customers
-WHERE id = $P{CUSTOMER_ID}]]></query>
+	<parameter name="SALE_SUB_REPORT" class="net.sf.jasperreports.engine.JasperReport"/>
+	<query language="SQL">
+<!--		<![CDATA[SELECT id,-->
+<!--	name,-->
+<!--	credit,-->
+<!--	type,-->
+<!--	enabled,-->
+<!--	creation_date AS creationDate-->
+<!--FROM sol_de_verao.customers-->
+<!--WHERE id = $P{CUSTOMER_ID}]]>-->
+	</query>
 	<field name="id" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id"/>
 		<property name="com.jaspersoft.studio.field.label" value="id"/>
@@ -27,7 +30,7 @@ WHERE id = $P{CUSTOMER_ID}]]></query>
 		<property name="com.jaspersoft.studio.field.label" value="credit"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="customers"/>
 	</field>
-	<field name="type" class="java.lang.String">
+	<field name="type" class="com.projeto.sol_de_verao.model.enums.TypeCustomer">
 		<property name="com.jaspersoft.studio.field.name" value="type"/>
 		<property name="com.jaspersoft.studio.field.label" value="type"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="customers"/>
@@ -104,7 +107,7 @@ WHERE id = $P{CUSTOMER_ID}]]></query>
 		<band height="102" splitType="Stretch">
 			<element kind="subreport" uuid="a1a9cfcf-6a63-4b63-a22b-0d19c85f71d6" x="0" y="22" width="555" height="80">
 				<dataSourceExpression><![CDATA[$P{SUB_REPORT_DATA_SOURCE}]]></dataSourceExpression>
-				<expression><![CDATA["sales.jasper"]]></expression>
+				<expression><![CDATA[$P{SALE_SUB_REPORT}]]></expression>
 				<parameter name="CUSTOMER_ID">
 					<expression><![CDATA[$P{CUSTOMER_ID}]]></expression>
 				</parameter>

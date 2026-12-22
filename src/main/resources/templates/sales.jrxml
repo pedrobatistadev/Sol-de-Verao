@@ -9,22 +9,24 @@
 	</style>
 	<parameter name="CUSTOMER_ID" class="java.lang.String"/>
 	<parameter name="SUB_REPORT_DATA_SOURCE" class="java.lang.String"/>
-	<query language="SQL"><![CDATA[SELECT 
-	sl.id,
-    ep.name,
-    sl.payment_method,
-    sum(ps.total_value) as total_value,
-    sl.number_of_installment,
-    sl.creation_date
-FROM
-	sales as sl
-    
-INNER JOIN employees as ep ON ep.id = sl.employee_id
-INNER JOIN products_sales as ps ON sl.id = ps.sale_id
-INNER JOIN customers as ct ON ct.id = sl.customer_id
+	<query language="SQL">
+<!--		<![CDATA[SELECT -->
+<!--	sl.id,-->
+<!--    ep.name,-->
+<!--    sl.payment_method,-->
+<!--    sum(ps.total_value) as total_value,-->
+<!--    sl.number_of_installment,-->
+<!--    sl.creation_date-->
+<!--FROM-->
+<!--	sales as sl-->
+<!--    -->
+<!--INNER JOIN employees as ep ON ep.id = sl.employee_id-->
+<!--INNER JOIN products_sales as ps ON sl.id = ps.sale_id-->
+<!--INNER JOIN customers as ct ON ct.id = sl.customer_id-->
 
-WHERE sl.customer_id = $P{CUSTOMER_ID}
-GROUP BY sl.id;]]></query>
+<!--WHERE sl.customer_id = $P{CUSTOMER_ID}-->
+<!--GROUP BY sl.id;]]>-->
+	</query>
 	<field name="id" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id"/>
 		<property name="com.jaspersoft.studio.field.label" value="id"/>
@@ -35,23 +37,23 @@ GROUP BY sl.id;]]></query>
 		<property name="com.jaspersoft.studio.field.label" value="name"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="employees"/>
 	</field>
-	<field name="payment_method" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="payment_method"/>
-		<property name="com.jaspersoft.studio.field.label" value="payment_method"/>
+	<field name="paymentMethod" class="com.projeto.sol_de_verao.model.enums.PaymentMethod">
+		<property name="com.jaspersoft.studio.field.name" value="paymentMethod"/>
+		<property name="com.jaspersoft.studio.field.label" value="paymentMethod"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
 	</field>
-	<field name="total_value" class="java.math.BigDecimal">
-		<property name="com.jaspersoft.studio.field.name" value="total_value"/>
-		<property name="com.jaspersoft.studio.field.label" value="total_value"/>
+	<field name="totalValue" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="totalValue"/>
+		<property name="com.jaspersoft.studio.field.label" value="totalValue"/>
 	</field>
-	<field name="number_of_installment" class="java.lang.Integer">
-		<property name="com.jaspersoft.studio.field.name" value="number_of_installment"/>
-		<property name="com.jaspersoft.studio.field.label" value="number_of_installment"/>
+	<field name="numberOfInstallment" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="numberOfInstallment"/>
+		<property name="com.jaspersoft.studio.field.label" value="numberOfInstallment"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
 	</field>
-	<field name="creation_date" class="java.util.Date">
-		<property name="com.jaspersoft.studio.field.name" value="creation_date"/>
-		<property name="com.jaspersoft.studio.field.label" value="creation_date"/>
+	<field name="creationDate" class="java.util.Date">
+		<property name="com.jaspersoft.studio.field.name" value="creationDate"/>
+		<property name="com.jaspersoft.studio.field.label" value="creationDate"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
 	</field>
 	<group name="id">
@@ -95,19 +97,19 @@ GROUP BY sl.id;]]></query>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d7d551f4-5325-430f-8a6a-4aae9df07860"/>
 			</element>
 			<element kind="textField" uuid="194ed665-b083-4004-941d-b036f79099d8" x="140" y="0" width="100" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
-				<expression><![CDATA[$F{payment_method}]]></expression>
+				<expression><![CDATA[$F{paymentMethod}]]></expression>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3413cee4-5ca8-490b-8552-55eca4e45c61"/>
 			</element>
 			<element kind="textField" uuid="abc173b3-ac53-4714-a814-a995bc5eab24" x="240" y="0" width="70" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
-				<expression><![CDATA["R$ " + $F{total_value}]]></expression>
+				<expression><![CDATA["R$ " + $F{totalValue}]]></expression>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5794d4c6-39ed-41e5-87b3-8a7f095bf592"/>
 			</element>
 			<element kind="textField" uuid="25890536-fc06-4afd-b085-ab050aa3392a" x="310" y="0" width="80" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
-				<expression><![CDATA[$F{number_of_installment}]]></expression>
+				<expression><![CDATA[$F{numberOfInstallment}]]></expression>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3e71cb7c-2b88-4384-b82e-6ac9cd918cca"/>
 			</element>
 			<element kind="textField" uuid="7bd9c572-f47c-43b3-b58f-37e3656bc6c3" x="390" y="0" width="106" height="30" forecolor="#030303" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle" style="zebraStyle">
-				<expression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format($F{creation_date})]]></expression>
+				<expression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format($F{creationDate})]]></expression>
 				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6b5321fd-f482-4bbb-9b23-68c03dd3bfd1"/>
 			</element>
 		</band>
