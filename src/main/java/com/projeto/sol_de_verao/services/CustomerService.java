@@ -2,8 +2,11 @@ package com.projeto.sol_de_verao.services;
 
 import com.projeto.sol_de_verao.controllers.CustomerController;
 import com.projeto.sol_de_verao.dto.CustomerDTO;
+import com.projeto.sol_de_verao.dto.CustomerSalesDTO;
 import com.projeto.sol_de_verao.dto.createDTO.CustomerCreateDTO;
 import com.projeto.sol_de_verao.exception.DatabaseIntegrationException;
+import com.projeto.sol_de_verao.file.exporter.contract.JasperExporter;
+import com.projeto.sol_de_verao.file.exporter.factory.CustomerSaleExporterFactory;
 import com.projeto.sol_de_verao.mapper.ObjectMapper;
 import com.projeto.sol_de_verao.model.Customer;
 import com.projeto.sol_de_verao.model.Customers_Log;
@@ -12,17 +15,23 @@ import com.projeto.sol_de_verao.repository.CustomerLogRepository;
 import com.projeto.sol_de_verao.repository.CustomerRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import net.sf.jasperreports.engine.JRException;
+import org.apache.coyote.BadRequestException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PagedResourcesAssembler;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.PagedModel;
 import org.springframework.stereotype.Service;
+
+import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
+import java.util.List;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
@@ -42,6 +51,9 @@ public class CustomerService {
 
     @Autowired
     private PagedResourcesAssembler assembler;
+
+    @Autowired
+    private CustomerSaleExporterFactory exporterJasper;
 
     public CustomerDTO create(CustomerCreateDTO customerCreateDTO) {
 
@@ -126,6 +138,25 @@ public class CustomerService {
         Hateoas(result);
 
         return result;
+    }
+
+    public Resource exportCustomer(Long id, String accept) throws IOException, JRException {
+        logger.warn("Exporting sales of one Customer");
+
+        var customer = repository.findById(id).orElseThrow(() -> new EntityNotFoundException("ID field not found"));
+
+        var dto = ObjectMapper.parseObject(customer, CustomerDTO.class);
+
+        List<CustomerSalesDTO> subReport = repository.customerSales(id);
+
+        try {
+            JasperExporter<CustomerDTO> exporter = this.exporterJasper.getExporter(accept);
+            return exporter.exportSingle(dto, subReport);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Transactional
