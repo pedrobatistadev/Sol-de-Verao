@@ -56,11 +56,6 @@ public class ProductXlsxExporter implements Exporter<ProductDTO> {
         }
     }
 
-    @Override
-    public Resource exportSingle(ProductDTO data) throws IOException, JRException {
-        return null;
-    }
-
     private CellStyle createHeaderCellStyle(Workbook workbook) {
         CellStyle style = workbook.createCellStyle();
         Font font = workbook.createFont();

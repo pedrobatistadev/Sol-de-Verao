@@ -10,5 +10,4 @@ public interface Exporter<T> {
 
     Resource export(List<T> data) throws IOException;
 
-    Resource exportSingle(T data) throws IOException, JRException;
 }

@@ -2,6 +2,7 @@ package com.projeto.sol_de_verao.file.exporter.impl.csv;
 
 import com.projeto.sol_de_verao.dto.ProductDTO;
 import com.projeto.sol_de_verao.file.exporter.contract.Exporter;
+import net.sf.jasperreports.engine.JRException;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.springframework.core.io.ByteArrayResource;
@@ -43,10 +44,5 @@ public class ProductCsvExporter implements Exporter<ProductDTO> {
 
         return new ByteArrayResource(outputStream.toByteArray());
 
-    }
-
-    @Override
-    public Resource exportSingle(ProductDTO data) throws IOException {
-        return null;
     }
 }
